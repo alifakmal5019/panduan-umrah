@@ -1,5 +1,8 @@
-const cacheName = "panduan-umrah-offline-2";
-const shell = ["./", "./index.html", "./style.css", "./readings.js", "./app.js"];
+const cacheName = "panduan-umrah-offline-3";
+const shell = [
+  "./", "./index.html", "./style.css", "./readings.js", "./app.js",
+  "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"
+];
 const shellURLs = new Set(shell.map(path => new URL(path, self.location.href).href));
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
