@@ -8,12 +8,12 @@
 <title>Panduan Umrah</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
-<link rel="stylesheet" href="style.css">
-<script src="readings.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="readings.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
-<header class="mast"><div class="mast-inner"><a href="#ihram" class="brand"><span class="brandmark" aria-hidden="true">✦</span>Panduan <strong>Umrah</strong></a><div class="tools"><button id="scale" class="quiet" aria-pressed="false" title="Besarkan bacaan Arab"><span aria-hidden="true">Aa</span><span class="sr-only">Besarkan bacaan Arab</span></button><button id="library" class="quiet toolkit">Doa saya</button></div></div></header>
+<header class="mast"><div class="mast-inner"><a href="#ihram" class="brand"><span class="brandmark" aria-hidden="true">✦</span>Panduan <strong>Umrah</strong></a><button id="library" class="quiet">Doa saya</button></div></header>
 <div class="layout">
   <aside>
     <nav aria-label="Langkah umrah"><ol id="steps"></ol></nav>
@@ -24,8 +24,9 @@
     <div id="storage-warning" role="status" hidden>Pelayar ini tidak membenarkan simpanan. Kemajuan dan doa hanya tersedia selagi halaman ini dibuka.</div>
     <section id="tracker" aria-label="Kemajuan langkah"></section>
     <section class="readings" id="reading-section" aria-labelledby="reading-title">
-      <div class="section-head"><h2 id="reading-title">Panduan bacaan</h2><button id="step-duas" hidden class="secondary">Doa saya</button></div>
+      <div class="section-head"><h2 id="reading-title" tabindex="-1">Panduan bacaan</h2><button id="scale" type="button" class="secondary" aria-pressed="false">Teks Arab besar</button></div>
       <nav id="phases" class="phases" aria-label="Waktu bacaan"></nav>
+      <div id="phase-action"></div>
       <div id="readings"></div>
     </section>
     <div id="step-footer" class="step-footer"></div>

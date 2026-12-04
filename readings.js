@@ -51,7 +51,7 @@ const steps = [
   {
     id: "ihram", label: "Ihram", subtitle: "Niat di miqat", title: "Niat ihram",
     intro: "Bersedia sebelum miqat. Niat di miqat atau sebelumnya, kemudian bertalbiah.",
-    next: "Tandakan sudah berniat",
+    next: "Sudah berniat",
     before: ["Pakai pakaian ihram sebelum miqat. Mandi sunat dan solat sunat ihram jika berkesempatan. Jika menaiki pesawat yang melintasi miqat, bersedia lebih awal dan ikut pengumuman miqat serta panduan mutawwif.", niatUmrah, niatBersyarat, niatRingkas],
     during: ["Ulangi talbiah selepas berniat sehingga hendak memulakan tawaf. Jaga larangan ihram selepas niat.", talbiah],
     after: ["Apabila bersedia untuk memulakan tawaf, akhiri talbiah dan pergi ke jajaran Hajar Aswad."]
@@ -68,7 +68,7 @@ const steps = [
   {
     id: "solat", label: "2 rakaat", subtitle: "Sunat selepas tawaf", title: "Solat sunat tawaf",
     intro: "Solat dua rakaat di belakang Maqam Ibrahim jika sesuai, atau di ruang lain dalam Masjidil Haram.",
-    next: "Tandakan sudah solat",
+    next: "Sudah solat",
     before: ["Niatkan dalam hati untuk solat sunat tawaf dua rakaat kerana Allah.", ["Ayat Maqam Ibrahim", "Bacaan sunat", "وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى", "Wattakhidhū min maqāmi Ibrāhīma muṣallā.", "Jadikanlah Maqam Ibrahim sebagai tempat solat.", "q125", "Petikan Al-Baqarah 2:125, dibaca ketika menuju ke Maqam Ibrahim sebagaimana dalam riwayat Jabir."]],
     during: ["Baca Al-Fatihah pada kedua-dua rakaat. Surah yang disunatkan selepas Al-Fatihah ialah Al-Kafirun pada rakaat pertama dan Al-Ikhlas pada rakaat kedua.", 
       ["Al-Fatihah", "Kedua-dua rakaat", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "Bismillāhir-raḥmānir-raḥīm. Al-ḥamdu lillāhi rabbil-‘ālamīn. Ar-raḥmānir-raḥīm. Māliki yaumid-dīn. Iyyāka na‘budu wa iyyāka nasta‘īn. Ihdinaṣ-ṣirāṭal-mustaqīm. Ṣirāṭallażīna an‘amta ‘alaihim, ghairil-maghḍūbi ‘alaihim wa laḍ-ḍāllīn.", "Dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani. Segala puji bagi Allah, Tuhan sekalian alam, Yang Maha Pemurah lagi Maha Mengasihani, Yang Menguasai Hari Pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami meminta pertolongan. Tunjukilah kami jalan yang lurus, jalan orang yang Engkau beri nikmat, selain mereka yang dimurkai dan mereka yang sesat.", "q1"],
@@ -89,7 +89,7 @@ const steps = [
   {
     id: "tahallul", label: "Tahallul", subtitle: "Bercukur atau bergunting", title: "Tahallul",
     intro: "Selepas sa’i, bercukur atau bergunting untuk keluar daripada ihram.",
-    next: "Tandakan sudah tahallul",
+    next: "Sudah tahallul",
     before: ["Pastikan tujuh perjalanan sa’i sudah lengkap. Dalam panduan mazhab Syafi‘i, sekurang-kurangnya tiga helai rambut perlu dipotong. Lelaki boleh bercukur atau bergunting. Wanita menggunting hujung rambut."],
     during: ["Selesaikan bercukur atau bergunting. Anda boleh berdoa dengan lafaz pilihan sendiri.", accept],
     after: ["Selepas selesai, larangan ihram berakhir. Semoga Allah menerima umrah anda.", accept]

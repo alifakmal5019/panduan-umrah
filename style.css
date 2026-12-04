@@ -24,10 +24,9 @@ h1, h2 { font-family: Georgia, serif; font-weight: 500; }
 .mast-inner { max-width: 1120px; margin: auto; padding: 13px 28px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 7px; font-family: Georgia, serif; font-size: 1.4rem; text-decoration: none; }
 .brandmark { border: 1px solid #ad9466; border-radius: 50%; color: var(--gold); width: 34px; height: 34px; display: grid; place-items: center; margin-right: 5px; }
-.tools { display: flex; gap: 8px; }
 .quiet, .secondary, .phase, .primary { min-height: 44px; border-radius: 9px; border: 1px solid transparent; padding: 9px 14px; font-weight: 650; }
 .quiet { border-color: #6b8074; color: inherit; background: transparent; }
-.quiet:hover, .quiet[aria-pressed=true] { background: #34574a; }
+.quiet:hover { background: #34574a; }
 .layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 30px; max-width: 1120px; margin: auto; padding: 28px; }
 aside ol { padding: 0; list-style: none; display: grid; gap: 5px; }
 .step { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; text-align: left; min-height: 57px; color: var(--green); background: transparent; border: 1px solid transparent; border-radius: 11px; }
@@ -63,6 +62,8 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.03; letter-spacing: -
 .segments .filled { background: #537d64; }
 .counter-buttons { display: flex; gap: 8px; }
 .counter-buttons .primary { flex: 1; }
+.counter-buttons button { min-height: 52px; }
+.counter-duas { margin-top: 8px; }
 .primary { background: var(--green); color: #fffdf6; }
 .primary:hover { background: #235241; }
 .primary:disabled, .secondary:disabled { opacity: .55; }
@@ -71,6 +72,9 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.03; letter-spacing: -
 .section-head, .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .section-head { margin: 24px 0 10px; }
 .section-head h2 { font-size: 1.65rem; }
+.section-head { flex-wrap: wrap; }
+#scale[aria-pressed=true] { color: #fffdf6; background: var(--green); border-color: var(--green); }
+.phase-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; margin-bottom: 10px; border-radius: 11px; background: #e2eade; color: var(--green); }
 .phases { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
 .phase { color: var(--green); border-color: #c7d3c6; background: transparent; }
 .phase[aria-pressed=true] { color: #fffdf6; background: var(--green); border-color: var(--green); }
@@ -98,6 +102,8 @@ dialog li { margin-bottom: 8px; }
 .dua-row p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 9px; }
 .dua-row h3 { overflow-wrap: anywhere; }
 .dua-row small { color: var(--muted); }
+#dua-editor { margin-top: 13px; border-top: 1px solid var(--line); }
+#dua-editor summary { padding: 12px 0; min-height: 44px; cursor: pointer; color: var(--green); font-weight: 650; }
 dialog form { display: grid; gap: 8px; margin: 16px 0 7px; }
 dialog input, dialog textarea, dialog select { width: 100%; min-height: 43px; padding: 8px 10px; border: 1px solid #a9bcab; border-radius: 8px; background: white; color: #183129; }
 dialog textarea { resize: vertical; min-height: 100px; }
@@ -109,15 +115,17 @@ dialog textarea { resize: vertical; min-height: 100px; }
   .brandmark { width: 27px; height: 27px; margin-right: 3px; }
   .quiet { padding-inline: 10px; }
   .layout { display: block; padding: 12px 13px 16px; }
-  aside ol { display: flex; overflow: auto; overscroll-behavior-inline: contain; padding: 3px 3px 8px; gap: 4px; }
-  aside li { flex: 1 0 auto; }
-  .step { min-height: 44px; padding: 6px 8px; gap: 5px; font-size: .875rem; }
+  aside ol { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 0 10px; gap: 5px; }
+  .step { min-height: 44px; padding: 6px; gap: 5px; font-size: .875rem; border-color: #c7d3c6; }
   .step-num { width: 24px; height: 24px; font-size: .8rem; }
   .step small, .sidefoot { display: none; }
   .hero { min-height: 168px; }
   .illustration { height: 100px; }
   .section-head { margin-top: 19px; }
   .mobile-foot { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+}
+@media (540px <= width <= 720px) {
+  aside ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media(max-width: 360px) {
   .hero { grid-template-columns: minmax(0,1fr) 76px; padding: 17px; }

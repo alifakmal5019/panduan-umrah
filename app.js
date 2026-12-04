@@ -88,12 +88,17 @@ function renderTracker(step) {
       <button class="primary" data-count="1" ${count === 7 ? "disabled" : ""}>+ 1 ${step.unit}</button>
       <button class="secondary" data-count="-1" ${count === 0 ? "disabled" : ""}>Undur 1</button>
     </div>
+    <button type="button" class="secondary counter-duas" id="step-duas">Doa saya</button>
   </div>`;
+  $("#step-duas").onclick = () => showDuas(step.id);
 }
 
 function renderReadings(step) {
-  const active = state.phase[step.id] ?? "before";
-  $("#step-duas").hidden = !step.unit;
+  const active = state.phase[step.id] ?? (step.id === "ihram" && done(step.id) ? "during" : "before");
+  const showTawafLink = step.id === "ihram" && done(step.id) && active !== "before";
+  $("#phase-action").innerHTML = showTawafLink
+    ? '<div class="phase-action"><span>✓ Niat ditanda</span><button type="button" class="primary" data-step="tawaf">Terus ke Tawaf</button></div>'
+    : "";
   $("#phases").innerHTML = Object.entries(phases).map(([id, label]) =>
     `<button type="button" class="phase" data-phase="${id}" aria-pressed="${id === active}">${label}</button>`).join("");
   $("#readings").innerHTML = step[active].map(item => {
@@ -117,9 +122,13 @@ function renderFooter(step) {
   const complete = done(step.id);
   const controls = [];
   if (step.next) {
-    controls.push(`<button type="button" class="secondary" data-done="${step.id}">${complete ? "Batal tanda selesai" : step.next}</button>`);
+    controls.push(`<button type="button" class="${complete ? "secondary" : "primary"}" data-done="${step.id}">${complete ? "Batal tanda" : step.next}</button>`);
   }
-  if (later) controls.push(`<button type="button" class="primary" data-step="${later.id}">${step.id === "solat" && !complete ? "Terus ke Sa’i" : "Seterusnya · " + later.label}</button>`);
+  if (later && (step.id !== "ihram" || (complete && state.phase.ihram === "before"))) {
+    const skip = step.id === "solat" && !complete;
+    const label = skip ? "Langkau solat sunat" : step.id === "ihram" ? "Terus ke Tawaf" : "Seterusnya · " + later.label;
+    controls.push(`<button type="button" class="${skip ? "secondary" : "primary"}" data-step="${later.id}">${label}</button>`);
+  }
   $("#step-footer").innerHTML = controls.join("");
 }
 
@@ -132,7 +141,6 @@ function render() {
   renderFooter(step);
   $("#scale").setAttribute("aria-pressed", state.large);
   document.documentElement.style.setProperty("--arabic", state.large ? "2.25rem" : "1.75rem");
-  $("#steps [aria-current=step]").scrollIntoView({block: "nearest", inline: "nearest"});
 }
 
 const dialog = $("#dialog");
@@ -152,14 +160,16 @@ function textNode(tag, value, attributes = {}) {
 function showDuas(filter = "all") {
   duaFilter = filter;
   const content = $("#dialog-content");
-  content.innerHTML = `<p>Doa peribadi boleh dibaca bila-bila masa semasa tawaf dan sa’i. Doa disimpan dalam pelayar ini.</p>
+  content.innerHTML = `<div id="dua-list"></div>
+    <details id="dua-editor">
+    <summary id="dua-editor-label">Tambah doa</summary>
     <form id="dua-form">
       <label for="dua-title">Tajuk</label><input id="dua-title" maxlength="100" placeholder="Contoh: Doa untuk keluarga">
       <label for="dua-text">Doa</label><textarea id="dua-text" dir="auto" required maxlength="5000"></textarea>
       <label for="dua-scope">Paparkan ketika</label>
       <select id="dua-scope"><option value="both">Tawaf dan sa’i</option><option value="tawaf">Tawaf</option><option value="saie">Sa’i</option></select>
       <div class="dialog-actions"><button class="primary" type="submit" id="save-dua">Simpan doa</button><button type="button" class="secondary" id="cancel-dua" hidden>Batal suntingan</button></div>
-    </form><div id="dua-list"></div>`;
+    </form></details>`;
   const list = $("#dua-list");
   const form = $("#dua-form");
   const scopes = {both: "Tawaf dan sa’i", tawaf: "Tawaf", saie: "Sa’i"};
@@ -176,6 +186,8 @@ function showDuas(filter = "all") {
     const edit = textNode("button", "Sunting", {type: "button", className: "secondary"});
     edit.onclick = () => {
       editingId = dua.id;
+      $("#dua-editor").open = true;
+      $("#dua-editor-label").textContent = "Sunting doa";
       $("#dua-title").value = dua.title;
       $("#dua-text").value = dua.text;
       $("#dua-scope").value = dua.scope;
@@ -217,11 +229,9 @@ function showDuas(filter = "all") {
     state.duas = editingId ? state.duas.map(item => item.id === editingId ? dua : item) : [...state.duas, dua];
     save();
     showDuas(duaFilter);
-    $("#dua-title").focus();
+    $("#dua-editor-label").focus({preventScroll: true});
     announce("Doa disimpan.");
   };
-  // During a ritual, show saved readings before the editor.
-  if (filter !== "all" && matching.length) content.insertBefore(list, form);
   showDialog(filter === "all" ? "Doa saya" : "Doa saya · " + scopes[filter]);
 }
 
@@ -267,22 +277,31 @@ document.addEventListener("click", event => {
     state.phase[active.id] = phase;
     save();
     renderReadings(active);
+    renderFooter(active);
     $("[data-phase='" + phase + "']").focus();
     return;
   }
   if (mark) {
     state.done[mark] = !state.done[mark];
+    const completed = state.done[mark];
+    if (mark === "ihram") state.phase.ihram = completed ? "during" : "before";
     save();
+    if (completed && mark === "solat") {
+      openStep("saie");
+      return;
+    }
     renderSteps(active);
     renderHero(active);
+    renderReadings(active);
     renderFooter(active);
-    $("[data-done='" + mark + "']").focus({preventScroll: true});
-    announce(state.done[mark] ? "Langkah ditanda selesai." : "Tanda selesai dibatalkan.");
+    const target = mark === "ihram" ? $("#reading-title") : $("#step-title");
+    target.focus();
+    target.scrollIntoView({block: "start"});
+    announce(completed ? "Langkah ditanda selesai." : "Tanda selesai dibatalkan.");
   }
 });
 
 $("#library").onclick = () => showDuas();
-$("#step-duas").onclick = () => showDuas(currentStep().id);
 $("#close-dialog").onclick = () => dialog.close();
 $("#references").onclick = $("#mobile-references").onclick = showReferences;
 $("#reset").onclick = $("#mobile-reset").onclick = resetProgress;
