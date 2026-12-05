@@ -1,6 +1,6 @@
-const cacheName = "panduan-umrah-offline-3";
+const cacheName = "panduan-umrah-offline-5";
 const shell = [
-  "./", "./index.html", "./style.css", "./readings.js", "./app.js",
+  "./", "./index.html", "./style.css?v=5", "./readings.js", "./app.js?v=5",
   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"
 ];
 const shellURLs = new Set(shell.map(path => new URL(path, self.location.href).href));

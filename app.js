@@ -1,4 +1,20 @@
 const $ = (selector) => document.querySelector(selector);
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function animateFeedback(element, frames, duration) {
+  if (!element?.animate || reducedMotion.matches) return;
+  for (const animation of element.getAnimations()) animation.cancel();
+  element.animate(frames, {duration, easing: "cubic-bezier(.2,.75,.25,1)"});
+}
+
+function reveal(element) {
+  animateFeedback(element, [
+    {opacity: .6, transform: "translateY(5px)"},
+    {opacity: 1, transform: "none"}
+  ], 190);
+}
+
 const storageKey = "panduan-umrah-v1";
 const phases = {before: "Sebelum", during: "Semasa", after: "Selepas"};
 const counterIds = ["tawaf", "saie"];
@@ -117,7 +133,13 @@ function renderFooter(step) {
   const complete = done(step.id);
   const controls = [];
   if (step.next) {
-    controls.push(`<button type="button" class="secondary" data-done="${step.id}">${complete ? "Batal tanda selesai" : step.next}</button>`);
+    if (step.id === "ihram") {
+      const label = complete ? "✓ Niat dicatat" : "Sudah berniat";
+      const hint = complete ? ' title="Tekan sekali lagi untuk batal tanda"' : "";
+      controls.push(`<button type="button" class="secondary niat-button" data-done="ihram" aria-pressed="${complete}"${hint}>${label}</button>`);
+    } else {
+      controls.push(`<button type="button" class="secondary" data-done="${step.id}">${complete ? "Batal tanda selesai" : step.next}</button>`);
+    }
   }
   if (later) controls.push(`<button type="button" class="primary" data-step="${later.id}">${step.id === "solat" && !complete ? "Terus ke Sa’i" : "Seterusnya · " + later.label}</button>`);
   $("#step-footer").innerHTML = controls.join("");
@@ -258,6 +280,17 @@ document.addEventListener("click", event => {
     save();
     renderTracker(active);
     renderSteps(active);
+    animateFeedback($(".count"), [
+      {transform: "scale(.94)"},
+      {transform: "scale(1.045)", offset: .56},
+      {transform: "none"}
+    ], 170);
+    if (Number(count) > 0) {
+      animateFeedback($(".segments span:nth-child(" + value + ")"), [
+        {opacity: .4, transform: "scaleX(.75)"},
+        {opacity: 1, transform: "none"}
+      ], 180);
+    }
     const nextFocus = value === 7 ? "-1" : value === 0 ? "1" : count;
     $("[data-count='" + nextFocus + "']").focus({preventScroll: true});
     announce(`${value} daripada 7 ${active.unit} selesai.`);
@@ -267,6 +300,7 @@ document.addEventListener("click", event => {
     state.phase[active.id] = phase;
     save();
     renderReadings(active);
+    reveal($("#readings"));
     $("[data-phase='" + phase + "']").focus();
     return;
   }
@@ -276,7 +310,14 @@ document.addEventListener("click", event => {
     renderSteps(active);
     renderHero(active);
     renderFooter(active);
-    $("[data-done='" + mark + "']").focus({preventScroll: true});
+    const markButton = $("[data-done='" + mark + "']");
+    markButton.focus({preventScroll: true});
+    if (mark === "ihram" && state.done[mark]) {
+      animateFeedback(markButton, [
+        {backgroundColor: "#fffdf7", transform: "scale(.98)"},
+        {backgroundColor: "#dcebdc", transform: "none"}
+      ], 200);
+    }
     announce(state.done[mark] ? "Langkah ditanda selesai." : "Tanda selesai dibatalkan.");
   }
 });
@@ -294,6 +335,7 @@ $("#scale").onclick = () => {
 };
 window.addEventListener("hashchange", () => {
   render();
+  reveal($("#hero > div"));
   $("#step-title").focus({preventScroll: true});
   window.scrollTo(0, 0);
 });
